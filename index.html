@@ -1,0 +1,330 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wrap { padding: 1rem 0; font-size: 14px; color: var(--color-text-primary); }
+.page { display: none; }
+.page.active { display: block; }
+
+/* Nav tabs */
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.tab { padding: 7px 14px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); background: transparent; font-size: 13px; cursor: pointer; color: var(--color-text-secondary); transition: all .15s; }
+.tab:hover { background: var(--color-background-secondary); }
+.tab.active { background: var(--color-background-secondary); border-color: var(--color-border-secondary); color: var(--color-text-primary); font-weight: 500; }
+
+/* Cards */
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; margin-bottom: 10px; }
+.card-title { font-weight: 500; font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.card-body { font-size: 13px; color: var(--color-text-secondary); line-height: 1.65; }
+
+/* Timeline */
+.timeline { position: relative; padding-left: 28px; }
+.tl-item { position: relative; margin-bottom: 18px; }
+.tl-dot { position: absolute; left: -28px; top: 3px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid; }
+.tl-line { position: absolute; left: -24px; top: 13px; width: 2px; height: calc(100% + 8px); background: var(--color-border-tertiary); }
+.tl-time { font-size: 11px; font-weight: 500; letter-spacing: .04em; margin-bottom: 3px; }
+.tl-title { font-size: 14px; font-weight: 500; }
+.tl-sub { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; margin-top: 3px; }
+.alert-item .tl-dot { background: #D85A30; border-color: #D85A30; }
+.alert-item .tl-time { color: #D85A30; }
+.normal-item .tl-dot { background: var(--color-border-secondary); border-color: var(--color-border-secondary); }
+.normal-item .tl-time { color: var(--color-text-secondary); }
+.end-item .tl-dot { background: #1D9E75; border-color: #1D9E75; }
+.end-item .tl-time { color: #1D9E75; }
+
+/* Puzzels */
+.puzzle { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 10px; overflow: hidden; }
+.ph { display: flex; align-items: center; gap: 10px; padding: 13px 16px; cursor: pointer; user-select: none; }
+.ph:hover { background: var(--color-background-secondary); }
+.pnum { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; }
+.ptitle { font-weight: 500; font-size: 14px; flex: 1; }
+.ptag { font-size: 11px; padding: 2px 7px; border-radius: 4px; font-weight: 500; }
+.pteam { font-size: 11px; padding: 2px 7px; border-radius: 4px; font-weight: 500; margin-left: 4px; }
+.pb { padding: 0 16px 14px; display: none; border-top: 0.5px solid var(--color-border-tertiary); }
+.pb.open { display: block; }
+.sl { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .05em; margin: 10px 0 5px; }
+.tip { background: var(--color-background-secondary); border-left: 2px solid var(--color-border-secondary); border-radius: 0 6px 6px 0; padding: 8px 12px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; margin-top: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.mt { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; padding: 2px 8px; font-size: 12px; color: var(--color-text-secondary); }
+.chev { color: var(--color-text-secondary); font-size: 15px; transition: transform .18s; }
+.chev.open { transform: rotate(180deg); }
+
+/* Spoor badges */
+.spoor-a { background: #B5D4F4; color: #042C53; }
+.spoor-b { background: #9FE1CB; color: #04342C; }
+.spoor-samen { background: #CECBF6; color: #26215C; }
+.spoor-alarm { background: #F5C4B3; color: #4A1B0C; }
+
+/* Tegengif spel */
+.buis-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+.buis { width: 44px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 0 0 22px 22px; padding: 8px 0 12px; text-align: center; font-size: 11px; font-weight: 500; cursor: pointer; transition: all .15s; user-select: none; position: relative; }
+.buis:hover { border-color: var(--color-border-secondary); }
+.buis.selected { border-color: var(--color-border-primary); }
+.buis-kleur { width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 6px; }
+.volgorde { display: flex; gap: 6px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+.vslot { width: 36px; height: 36px; border-radius: 50%; border: 1.5px dashed var(--color-border-secondary); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--color-text-secondary); cursor: pointer; transition: all .15s; }
+.vslot.filled { border-style: solid; }
+.morse-display { font-family: var(--font-mono); font-size: 15px; letter-spacing: 3px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; text-align: center; margin: 8px 0; color: var(--color-text-primary); }
+.check-btn { padding: 8px 18px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; font-size: 13px; cursor: pointer; color: var(--color-text-primary); display: block; margin: 10px auto 0; }
+.check-btn:hover { background: var(--color-background-secondary); }
+.result-msg { text-align: center; font-size: 13px; margin-top: 8px; min-height: 20px; }
+</style>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showPage('overview')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Overzicht</button>
+    <button class="tab" onclick="showPage('timeline')"><i class="ti ti-clock" aria-hidden="true"></i> Tijdlijn</button>
+    <button class="tab" onclick="showPage('puzzels')"><i class="ti ti-puzzle" aria-hidden="true"></i> Alle puzzels</button>
+    <button class="tab" onclick="showPage('tegengif')"><i class="ti ti-flask" aria-hidden="true"></i> Eindspel demo</button>
+  </div>
+
+  <!-- OVERZICHT -->
+  <div class="page active" id="page-overview">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-info-circle" aria-hidden="true"></i> De structuur in het kort</div>
+      <div class="card-body">4–6 spelers splitsen in <strong style="color:var(--color-text-primary)">Team A</strong> (3 spelers) en <strong style="color:var(--color-text-primary)">Team B</strong> (2–3 spelers). Elk team werkt een eigen spoor af. Na puzzel 5/6 komen ze samen voor het grote slot. Geschatte speeltijd: <strong style="color:var(--color-text-primary)">50–60 minuten</strong>.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <div class="card">
+        <div class="card-title" style="color:#185FA5"><i class="ti ti-users" aria-hidden="true"></i> Team A — Lab</div>
+        <div class="card-body" style="font-size:12px">
+          <div style="margin-bottom:4px">🧪 P1 Waterslijm → code</div>
+          <div style="margin-bottom:4px">💻 P2 Computer → filmpje</div>
+          <div style="margin-bottom:4px">🗺️ P3 Plattegrond → cijfers</div>
+          <div>🔒 P4 Cijferslot → overlay</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:#0F6E56"><i class="ti ti-users" aria-hidden="true"></i> Team B — Dossier</div>
+        <div class="card-body" style="font-size:12px">
+          <div style="margin-bottom:4px">⚗️ P5 BINAS-puzzel → woord</div>
+          <div style="margin-bottom:4px">🔤 P6 Caesarschrift → zin</div>
+          <div style="margin-bottom:4px">🔦 P7 UV-lamp → locatie</div>
+          <div>📄 P8 Gatentekst → boodschap</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:#AFA9EC">
+      <div class="card-title" style="color:#534AB7"><i class="ti ti-arrows-join" aria-hidden="true"></i> Samen — eindspoor</div>
+      <div class="card-body" style="font-size:12px">
+        <div style="margin-bottom:4px">🧫 P9 Reageerbuis → code</div>
+        <div style="margin-bottom:4px">📻 P10 Morse + tegengif samenstellen</div>
+        <div>🏆 Eindkist openen → tegengif + certificaat + snoep</div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:#F5C4B3">
+      <div class="card-title" style="color:#993C1D"><i class="ti ti-speakerphone" aria-hidden="true"></i> Spanning — vaste momenten</div>
+      <div class="card-body" style="font-size:13px;line-height:1.7">
+        <div><strong style="color:var(--color-text-primary)">Min 10</strong> — Eerste geklop + kreunen. Speaker: <em>"Ze naderen het gebouw..."</em></div>
+        <div><strong style="color:var(--color-text-primary)">Min 25</strong> — Voice note van de professor: cryptische hint als teams vastzitten</div>
+        <div><strong style="color:var(--color-text-primary)">Min 40</strong> — Intens geklop + alarm. Morse-code begint te spelen via speaker</div>
+        <div><strong style="color:var(--color-text-primary)">Min 50</strong> — Eindalarm: <em>"Jullie hebben nog 10 minuten."</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIJDLIJN -->
+  <div class="page" id="page-timeline">
+    <div class="timeline" id="tl"></div>
+  </div>
+
+  <!-- PUZZELS -->
+  <div class="page" id="page-puzzels">
+    <div id="puzcontainer"></div>
+  </div>
+
+  <!-- TEGENGIF DEMO -->
+  <div class="page" id="page-tegengif">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-flask" aria-hidden="true"></i> Eindspel: tegengif samenstellen</div>
+      <div class="card-body">Via de speaker klinkt morse-code. Elke letter staat voor een kleur reageerbuis. Spelers moeten de buizen in de juiste volgorde plaatsen om het tegengif te "activeren".</div>
+    </div>
+    <div class="card">
+      <div class="sl">Morse-code via speaker (spelleider speelt dit af)</div>
+      <div class="morse-display" id="morse-disp">– · · · &nbsp; · – · &nbsp; · · · –</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);text-align:center">B · R · U = <strong>Blauw → Rood → Geel</strong></div>
+    </div>
+    <div class="card">
+      <div class="sl">Klik de reageerbuizen in de juiste volgorde</div>
+      <div class="buis-row" id="buizen"></div>
+      <div class="sl" style="text-align:center;margin-top:12px">Jouw volgorde</div>
+      <div class="volgorde" id="volgorde"></div>
+      <div class="result-msg" id="result-msg"></div>
+      <button class="check-btn" onclick="checkVolgorde()">Controleer tegengif</button>
+      <button class="check-btn" onclick="resetSpel()" style="margin-top:6px;font-size:12px;color:var(--color-text-secondary)">Reset</button>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-bulb" aria-hidden="true"></i> Hoe bouw je dit in de echte kamer?</div>
+      <div class="card-body" style="line-height:1.7">
+        <div style="margin-bottom:6px">• <strong style="color:var(--color-text-primary)">Reageerbuizen</strong>: gebruik 4–5 buizen gevuld met gekleurd water (voedingskleurstof). Label elke buis met een letter of symbool.</div>
+        <div style="margin-bottom:6px">• <strong style="color:var(--color-text-primary)">Morse-kaart</strong>: zit in het dossier — maar is versleuteld (pas beschikbaar na puzzel 7 UV).</div>
+        <div style="margin-bottom:6px">• <strong style="color:var(--color-text-primary)">Volgorde instellen</strong>: spelers plaatsen buizen in een houder (bijv. kartonnen standaard met genummerde vakjes). Juiste volgorde opent de eindkist of geeft de eindcode.</div>
+        <div>• <strong style="color:var(--color-text-primary)">Variatie</strong>: in plaats van morse kun je ook de speaker een ritme laten kloppen: 1 klop = kleur 1, 2 klops = kleur 2, etc.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.closest('.tab').classList.add('active');
+}
+
+// TIJDLIJN
+const tlData = [
+  { type: 'normal', time: '0:00', title: 'Start', sub: 'Spelleider leest het introverhaal voor. Dossier ligt midden in de kamer. Teams A en B worden verdeeld.' },
+  { type: 'normal', time: '0:02', title: 'Team A: Waterslijm', sub: 'Code vinden op bodem van de bak. +/- 5 min.' },
+  { type: 'normal', time: '0:02', title: 'Team B: BINAS-puzzel', sub: 'Chemicaliën opzoeken in dossier, symbolen vormen woord. +/- 8 min.' },
+  { type: 'alarm', time: '0:10', title: '🔔 Eerste geklop', sub: 'Speaker: geklop + kreun. "Ze naderen het gebouw." Tijdsdruk omhoog.' },
+  { type: 'normal', time: '0:12', title: 'Team A: Computer + plattegrond', sub: 'Filmpje bekijken, lokalen noteren, touw verbinden. +/- 12 min.' },
+  { type: 'normal', time: '0:12', title: 'Team B: Caesarschrift + UV', sub: 'Tekst ontcijferen, UV-lamp zoeken, locatie vinden. +/- 12 min.' },
+  { type: 'normal', time: '0:20', title: 'Team A: Cijferslot + overlay', sub: 'Cijfers van plattegrond openen kist 1. Overlay op dossier leggen. +/- 5 min.' },
+  { type: 'normal', time: '0:22', title: 'Team B: Gatentekst', sub: 'Boodschap ontcijferd, verwijzing naar reageerbuis. +/- 5 min.' },
+  { type: 'alarm', time: '0:25', title: '📻 Voice note professor', sub: 'Cryptische hint als teams vastzitten. "Kijk naar wat de schimmel achterliet..."' },
+  { type: 'normal', time: '0:27', title: 'Samen: Reageerbuis', sub: 'Beide teams nodig: overlay-boodschap + UV-locatie vertellen waar de buis staat. Water toevoegen → code zichtbaar. +/- 6 min.' },
+  { type: 'alarm', time: '0:40', title: '🚨 Intens geklop + alarm', sub: 'Speaker: luide bonzen. Morse-code begint te spelen. "Ze breken door — jullie hebben weinig tijd!"' },
+  { type: 'normal', time: '0:40', title: 'Samen: Morse + tegengif', sub: 'Morse decoderen via kaart uit dossier. Reageerbuizen in juiste volgorde → eindcode. +/- 10 min.' },
+  { type: 'alarm', time: '0:50', title: '⏱️ Eindalarm', sub: '"Jullie hebben nog 10 minuten. De infectie verspreidt zich."' },
+  { type: 'end', time: '0:55', title: '🏆 Eindkist open!', sub: 'Tegengif, certificaat en snoep als medicijn. Spelleider leest de eindtekst voor.' },
+];
+const tl = document.getElementById('tl');
+tlData.forEach((item, i) => {
+  const cls = item.type === 'alarm' ? 'alert-item' : item.type === 'end' ? 'end-item' : 'normal-item';
+  const hasLine = i < tlData.length - 1;
+  tl.innerHTML += `<div class="tl-item ${cls}"><div class="tl-dot"></div>${hasLine ? '<div class="tl-line"></div>' : ''}<div class="tl-time">${item.time}</div><div class="tl-title">${item.title}</div><div class="tl-sub">${item.sub}</div></div>`;
+});
+
+// PUZZELS
+const puzData = [
+  { num:1, icon:'ti-droplet', title:'Waterslijm', tag:'Lab', tagS:'spoor-a', team:'Team A', teamS:'spoor-a',
+    doel:'Code vinden op bodem van bak met waterslijm. Gelamineerde kaart of capsule plakken op de bodem.',
+    mat:['Bak met waterslijm of oobleck','Gelamineerde code-kaart (waterproof)','Handdoeken'],
+    tip:'Oobleck (maizena + water) is goedkoop en geeft hetzelfde effect. Plak de kaart vast met ducttape.', next:'Code invoeren op computer.' },
+  { num:2, icon:'ti-device-laptop', title:'Computer', tag:'Tech', tagS:'spoor-a', team:'Team A', teamS:'spoor-a',
+    doel:'Code uit puzzel 1 ontgrendelt een filmpje. Spelers van Team A moeten de genoemde lokalen noteren.',
+    mat:['Laptop/tablet','Zelf opgenomen filmpje (5-7 lokalen)','Notitievelletje in dossier'],
+    tip:'Speel het filmpje af via een wachtwoord-beschermde map of simpelweg een video die alleen opent met de code.', next:'Lokalen zoeken op plattegrond.' },
+  { num:3, icon:'ti-map', title:'Plattegrond + touwtje', tag:'Ruimtelijk', tagS:'spoor-a', team:'Team A', teamS:'spoor-a',
+    doel:'Lokalen verbinden met garen in de juiste volgorde. De lijnen vormen cijfers.',
+    mat:['Grote plattegrond op karton (A1/A2)','Speldjes op lokalen','Felgekleurd garen'],
+    tip:'Test zelf of de cijfers leesbaar zijn. Gebruik max 5 punten per cijfer, maak ze groot.', next:'Cijfers openen kist 1.' },
+  { num:4, icon:'ti-lock', title:'Cijferslot', tag:'Slot', tagS:'spoor-a', team:'Team A', teamS:'spoor-a',
+    doel:'Cijfers van de plattegrond openen de kist. Erin zit de overlay voor puzzel 8.',
+    mat:['Kist met 3- of 4-cijferig slot','Inhoud: gelamineerde overlay'],
+    tip:'Zorg dat het slot soepel opengaat zodat teams niet vastlopen op een stijf slot.', next:'Overlay bewaren voor puzzel 8 (samen).' },
+  { num:5, icon:'ti-flask', title:'BINAS-puzzel', tag:'Scheikunde', tagS:'spoor-b', team:'Team B', teamS:'spoor-b',
+    doel:'Stoffen in het dossier opzoeken in het periodiek systeem. Symbolen vormen samen een woord of code.',
+    mat:['BINAS of uitknipsel periodiek systeem','Lijst van 4-6 stoffen in het dossier'],
+    tip:'Voorbeeld: Natrium+Chloor+Koolstof = Na+Cl+C → "NaClC" of gebruik een anagram. Test of het woord duidelijk is.', next:'Woord geeft toegang tot de Caesar-tekst.' },
+  { num:6, icon:'ti-letter-case', title:'Caesarschrift', tag:'Ontcijferen', tagS:'spoor-b', team:'Team B', teamS:'spoor-b',
+    doel:'Versleutelde tekst decoderen met het decoderingsblad (verschuiving +3). Resultaat: een zin die naar een plek wijst.',
+    mat:['Gecrypteerde tekst in dossier','Decoderingsblad (+3) — verstopt bij puzzel 1 bak','Eventueel een draaischijf'],
+    tip:'"NRHM ZDDU GH VFKLPPHOSURIHVVRU" → "ZOEK WAAR DE SCHIMMELPROFESSOR". Decoderingsblad bewust bij bak verstoppen zodat Team A het per ongeluk vindt.', next:'Zin wijst naar UV-locatie.' },
+  { num:7, icon:'ti-bulb', title:'UV-lamp', tag:'UV', tagS:'spoor-b', team:'Team B', teamS:'spoor-b',
+    doel:'Caesar-zin stuurt Team B naar een plek. UV-lamp onthult een boodschap of locatie in UV-inkt.',
+    mat:['UV-lamp','UV-stift','Vel papier met UV-tekst op de aangewezen plek'],
+    tip:'Schrijf op wit papier met UV-stift, bevestig op de plek. UV-tekst: bijv. "De morse-kaart ligt onder de microscoop."', next:'Locatie van morse-kaart gevonden.' },
+  { num:8, icon:'ti-file-text', title:'Gatentekst (overlay)', tag:'Dossier', tagS:'spoor-samen', team:'Samen', teamS:'spoor-samen',
+    doel:'Team A heeft de overlay, Team B weet welke pagina. Samen leggen ze de overlay op het dossier — verborgen boodschap verschijnt, verwijst naar de reageerbuis.',
+    mat:['Overlay uit kist 1 (Team A)','Juiste pagina in dossier (Team B weet welke)'],
+    tip:'Dit is het eerste samenkomstmoment — zorg dat beide teams elkaar nodig hebben. Boodschap: "Het tegengif begint bij de buis op tafel."', next:'Reageerbuis activeren.' },
+  { num:9, icon:'ti-test-pipe', title:'Reageerbuis', tag:'Lab', tagS:'spoor-samen', team:'Samen', teamS:'spoor-samen',
+    doel:'Water toevoegen aan de reageerbuis. Een verborgen capsule of gewicht wordt zichtbaar met een code erop.',
+    mat:['Reageerbuis (doorzichtig)','Capsule met code (waterproof)','Waterkan'],
+    tip:'Gebruik een kleine filmrol-capsule of gelamineerd kaartje dat zinkt. De code verwijst naar de morse-betekenis (bijv. welke verschuiving te gebruiken).', next:'Code + morse-kaart → tegengif samenstellen.' },
+  { num:10, icon:'ti-speakerphone', title:'Morse + tegengif', tag:'Eindspel', tagS:'spoor-samen', team:'Samen', teamS:'spoor-samen',
+    doel:'Via de speaker klinkt morse-code (na het grote alarm op min 40). Spelers decoderen de code met de morse-kaart uit het dossier. Elke letter staat voor een kleur reageerbuis. De juiste volgorde opent de eindkist.',
+    mat:['Bluetooth speaker','Vooraf opgenomen morse-audio','Morse-kaart in dossier (gevonden via UV-puzzel)','4-5 reageerbuizen met gekleurd water','Kartonnen houder met genummerde vakjes','Eindkist met code of slot'],
+    tip:'Speel morse af via telefoon via speaker. Herhaal de code 3x. Volgorde van buizen = eindcode. Variatie: gebruik klopritmes in plaats van morse als het publiek jonger is.', next:'Eindkist open → tegengif + certificaat + snoep!' },
+];
+
+const pc = document.getElementById('puzcontainer');
+puzData.forEach(p => {
+  pc.innerHTML += `<div class="puzzle">
+    <div class="ph" onclick="toggleP(this)">
+      <div class="pnum ${p.teamS}">${p.num}</div>
+      <div class="ptitle"><i class="ti ${p.icon}" style="margin-right:6px;font-size:14px;vertical-align:-2px" aria-hidden="true"></i>${p.title}</div>
+      <span class="ptag ${p.tagS}">${p.team}</span>
+      <i class="ti ti-chevron-down chev"></i>
+    </div>
+    <div class="pb">
+      <div class="sl">Doel</div><div style="font-size:13px;line-height:1.6;color:var(--color-text-primary)">${p.doel}</div>
+      <div class="sl">Materiaal</div><div class="tags">${p.mat.map(m=>`<span class="mt">${m}</span>`).join('')}</div>
+      <div class="tip">${p.tip}</div>
+      <div class="sl">Leidt naar</div><div style="font-size:13px;color:var(--color-text-secondary)">${p.next}</div>
+    </div>
+  </div>`;
+});
+
+function toggleP(hdr) {
+  const b = hdr.nextElementSibling;
+  const c = hdr.querySelector('.chev');
+  const o = b.classList.contains('open');
+  b.classList.toggle('open', !o);
+  c.classList.toggle('open', !o);
+}
+
+// TEGENGIF SPEL
+const buizenData = [
+  { letter:'B', kleur:'#378ADD', naam:'Blauw' },
+  { letter:'R', kleur:'#D85A30', naam:'Rood' },
+  { letter:'G', kleur:'#639922', naam:'Groen' },
+  { letter:'Y', kleur:'#BA7517', naam:'Geel' },
+  { letter:'P', kleur:'#7F77DD', naam:'Paars' },
+];
+const juisteVolgorde = ['B','R','Y'];
+let geselecteerd = [];
+
+function renderBuizen() {
+  const br = document.getElementById('buizen');
+  br.innerHTML = buizenData.map(b => `
+    <div class="buis${geselecteerd.includes(b.letter) && !juisteVolgorde.includes(b.letter) || (geselecteerd.filter(x=>x===b.letter).length >= juisteVolgorde.filter(x=>x===b.letter).length) ? ' selected' : ''}" onclick="selectBuis('${b.letter}','${b.kleur}','${b.naam}')">
+      <div class="buis-kleur" style="background:${b.kleur}"></div>
+      ${b.naam}
+    </div>`).join('');
+}
+
+function renderVolgorde() {
+  const vr = document.getElementById('volgorde');
+  vr.innerHTML = juisteVolgorde.map((_, i) => {
+    const v = geselecteerd[i];
+    const d = v ? buizenData.find(b=>b.letter===v) : null;
+    return `<div class="vslot${d?' filled':''}" style="${d?'background:'+d.kleur+';border-color:'+d.kleur+';color:#fff':''}" onclick="verwijderSlot(${i})">${d ? d.letter : (i+1)}</div>`;
+  }).join('');
+}
+
+function selectBuis(letter, kleur, naam) {
+  if (geselecteerd.length < juisteVolgorde.length) {
+    geselecteerd.push(letter);
+    renderBuizen(); renderVolgorde();
+    document.getElementById('result-msg').textContent = '';
+  }
+}
+
+function verwijderSlot(i) {
+  geselecteerd.splice(i, 1);
+  renderBuizen(); renderVolgorde();
+  document.getElementById('result-msg').textContent = '';
+}
+
+function checkVolgorde() {
+  const msg = document.getElementById('result-msg');
+  if (geselecteerd.length < juisteVolgorde.length) { msg.textContent = 'Selecteer nog ' + (juisteVolgorde.length - geselecteerd.length) + ' buis(zen).'; msg.style.color='var(--color-text-secondary)'; return; }
+  const goed = geselecteerd.every((v,i) => v === juisteVolgorde[i]);
+  if (goed) { msg.innerHTML = '✓ Tegengif gesynthetiseerd! Eindkist opent.'; msg.style.color='#1D9E75'; }
+  else { msg.innerHTML = '✗ Verkeerde volgorde — morse opnieuw beluisteren.'; msg.style.color='#D85A30'; }
+}
+
+function resetSpel() {
+  geselecteerd = [];
+  renderBuizen(); renderVolgorde();
+  document.getElementById('result-msg').textContent = '';
+}
+
+renderBuizen(); renderVolgorde();
+</script>
